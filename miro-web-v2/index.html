@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miro — Full Web Prototype v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#e7e5f6;font-family:Inter,system-ui,sans-serif;color:#17182e;min-height:100vh;padding:22px}
+.frame{max-width:1440px;margin:0 auto;background:#fff;border-radius:24px;box-shadow:0 24px 70px rgba(90,90,180,.22);overflow:hidden;min-height:calc(100vh - 44px)}
+.top{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid #eeedf6}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.mk{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#7b6cf8,#3b32f0);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+.logo b{font-size:17px;font-weight:800}.logo small{display:block;font-size:11px;color:#7a7b96;font-weight:500}
+.nav{margin:0 auto;background:#16172e;border-radius:999px;display:flex;gap:2px;padding:4px}
+.nav a{color:#c9cadb;text-decoration:none;font-size:13px;font-weight:500;padding:9px 20px;border-radius:999px;white-space:nowrap;cursor:pointer}
+.nav a.on{background:#5b54f5;color:#fff;font-weight:700}
+.icons{display:flex;gap:8px}
+.ic{width:38px;height:38px;border-radius:11px;border:1px solid #eeedf6;display:grid;place-items:center;background:#fff;font-size:16px;color:#333;cursor:pointer}
+.head{display:flex;align-items:flex-end;gap:16px;padding:22px 28px 4px}
+.head h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.head p{color:#7a7b96;font-size:13.5px;margin-top:3px}
+.head .acts{margin-left:auto;display:flex;gap:10px}
+.btn{border-radius:999px;padding:11px 22px;border:1px solid #e4e3f2;background:#fff;font-weight:600;font-size:13.5px;font-family:inherit;cursor:pointer;color:#17182e}
+.btn.primary{background:#3b32f0;border-color:#3b32f0;color:#fff;box-shadow:0 8px 18px rgba(59,50,240,.3)}
+.btn.sm{padding:8px 16px;font-size:12.5px}
+.btn.danger{border-color:#f3c1c1;color:#c0392b}
+.crumb{padding:10px 28px 0;font-size:12.5px;color:#9a9bb5}
+.crumb b{color:#3b32f0}.crumb span{cursor:pointer}.crumb span:hover{color:#3b32f0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:14px 28px}
+.card{border:1px solid #eeedf6;border-radius:16px;padding:16px 18px;background:#fff}
+.card h4{font-size:13px;font-weight:600}
+.bign{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.sub{font-size:12.5px;color:#7a7b96}
+.main{margin:6px 28px 28px;display:grid;gap:14px}
+.split{display:grid;grid-template-columns:400px 1fr;gap:0;border:1px solid #eeedf6;border-radius:20px;overflow:hidden;min-height:440px}
+.left{border-right:1px solid #eeedf6;padding:18px;display:flex;flex-direction:column;gap:10px;background:#fbfbff}
+.left h3,.panel h3{font-size:15px;font-weight:700}
+.search{border:1px solid #e2e1f0;border-radius:11px;padding:10px 13px;font-size:13px;font-family:inherit;width:100%;background:#fff;color:#17182e}
+.row{display:flex;align-items:center;gap:10px;border:1px solid #eeedf6;background:#fff;border-radius:13px;padding:11px 13px;cursor:pointer;text-align:left;font-family:inherit;width:100%;color:#17182e;font-size:13px}
+.row small{color:#7a7b96}.row.sel{border-color:#3b32f0;box-shadow:0 0 0 2px rgba(59,50,240,.15)}
+.st{margin-left:auto;font-size:11.5px;font-weight:700;background:#eef0ff;color:#3b32f0;border-radius:999px;padding:5px 12px;white-space:nowrap;flex-shrink:0}
+.st.red{background:#fdeaea;color:#c0392b}.st.green{background:#e4f7e4;color:#1e7e34}.st.gray{background:#f1f1f5;color:#777}
+.empty{border:1.5px dashed #cfcde4;border-radius:13px;padding:22px;text-align:center;color:#7a7b96;font-size:13px;background:#fff}
+.right{padding:22px;background:#fff}
+.right h3.lbl{font-size:12px;font-weight:600;color:#7a7b96;text-transform:uppercase;letter-spacing:.06em}
+.big{font-size:18px;font-weight:800;margin:10px 0;word-break:break-all}
+.kv{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pill{background:#f1f1fa;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600}
+.foot{display:flex;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid #eeedf6;flex-wrap:wrap}
+.panel{border:1px solid #eeedf6;border-radius:20px;padding:20px 22px;background:#fff}
+.panel + .panel{margin-top:0}
+.input,select.input,textarea.input{border:1px solid #e2e1f0;border-radius:11px;padding:10px 13px;font-size:13px;font-family:inherit;background:#fff;color:#17182e}
+.evt{font-size:12.5px;color:#555;background:#f6f6fc;border-radius:9px;padding:8px 12px;margin-top:8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+table.t th{text-align:left;font-size:11.5px;color:#7a7b96;text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;border-bottom:1px solid #eeedf6}
+table.t td{padding:10px;border-bottom:1px solid #f3f2fa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.formrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.formrow .input{flex:1;min-width:160px}
+.note{font-size:12.5px;color:#9a9bb5;margin-top:12px}
+.page{display:none}.page.on{display:block}
+.more{position:relative}
+.menu{position:absolute;right:28px;top:0;background:#16172e;color:#c9cadb;border-radius:14px;padding:8px;display:none;z-index:50;box-shadow:0 16px 40px rgba(0,0,0,.3);min-width:180px}
+.menu a{display:block;padding:9px 14px;font-size:13px;border-radius:9px;cursor:pointer;text-decoration:none;color:#c9cadb}
+.menu a:hover,.menu a.on{background:#5b54f5;color:#fff}
+@media(max-width:1100px){.stats{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.left{border-right:0;border-bottom:1px solid #eeedf6}.nav{display:none}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="top">
+    <div class="logo" onclick="go('overview')"><span class="mk">M</span><span><b>Miro</b><small>Không gian vận hành AI</small></span></div>
+    <nav class="nav" id="mainnav">
+      <a data-p="overview" class="on" onclick="go('overview')">Tổng quan</a><a data-p="tasks" onclick="go('tasks')">Tác vụ</a><a data-p="publishing" onclick="go('publishing')">Xuất bản</a><a data-p="schedules" onclick="go('schedules')">Lịch hẹn</a><a data-p="browser" onclick="go('browser')">Trình duyệt</a>
+    </nav>
+    <div class="icons more"><span class="ic">⌕</span><span class="ic">🔔</span><span class="ic" onclick="go('settings')">⚙</span><span class="ic" onclick="toggleMenu(event)">⋯</span></div>
+  </div>
+  <div class="menu" id="moremenu"></div>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="page on" id="p-overview">
+    <div class="head"><div><h1>Chào buổi sáng!</h1><p>Trạng thái vận hành thời gian thực của Miro — tác vụ, xuất bản và phê duyệt.</p></div>
+    <div class="acts"><button class="btn" onclick="go('tasks')">Mở tác vụ</button><button class="btn primary" onclick="go('live')">+ Giao việc mới</button></div></div>
+    <div class="crumb">Miro / <b>Tổng quan</b></div>
+    <div class="stats">
+      <div class="card"><h4>Đang thực thi</h4><div class="bign" style="color:#3b32f0">3</div><div class="sub">12 tác vụ gần nhất</div></div>
+      <div class="card"><h4>Chờ hàng đợi</h4><div class="bign">2</div><div class="sub">queued + chờ tài nguyên</div></div>
+      <div class="card"><h4>Cần quyết định</h4><div class="bign">1</div><div class="sub">failed + awaiting_review</div></div>
+      <div class="card"><h4>Hoàn tất</h4><div class="bign">6</div><div class="sub">completed + partial</div></div>
+    </div>
+    <div class="main"><div class="split">
+      <div class="left"><h3>Tác vụ gần nhất</h3>
+        <button class="row sel"><div><b style="font-size:13px">a1b2c3d4…</b><br><small>running</small></div><span class="st">running</span></button>
+        <button class="row"><div><b style="font-size:13px">e5f6a7b8…</b><br><small>queued</small></div><span class="st gray">queued</span></button>
+        <button class="row"><div><b style="font-size:13px">c9d0e1f2…</b><br><small>failed · TIMEOUT</small></div><span class="st red">failed</span></button>
+      </div>
+      <div class="right"><h3 class="lbl">Chi tiết tác vụ</h3><div class="big">a1b2c3d4-e5f6-7890-abcd-ef1234567890</div>
+        <div class="kv"><span class="pill">running</span><span class="pill">rev 2</span><span class="pill">tab 0 · autonomous</span></div>
+        <div class="sub">tim kiem tiktok tong hop 5 video KANS 377</div>
+        <div class="foot"><button class="btn" onclick="go('live')">Mở giám sát live</button><button class="btn" onclick="go('tasks')">Tất cả tác vụ</button></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ============ TASKS ============ -->
+  <section class="page" id="p-tasks">
+    <div class="head"><div><h1>Tác vụ</h1><p>BE sở hữu state qua <b>GET /tasks/recent</b> — stop / restart / resume / approve thật, không mock.</p></div>
+    <div class="acts"><button class="btn">Tải lại</button><button class="btn primary">+ Tác vụ mới</button></div></div>
+    <div class="crumb">Miro / <b>Tác vụ</b></div>
+    <div class="stats">
+      <div class="card"><h4>Tổng (BE)</h4><div class="bign" style="color:#3b32f0">12</div><div class="sub">50 tác vụ gần nhất</div></div>
+      <div class="card"><h4>Đang hoạt động</h4><div class="bign">5</div><div class="sub">running + queued</div></div>
+      <div class="card"><h4>Đã chọn</h4><div class="bign" style="font-size:20px">a1b2c3d4…</div><div class="sub">running</div></div>
+      <div class="card"><h4>Sự kiện</h4><div class="bign">8</div><div class="sub">events realtime task đã chọn</div></div>
+    </div>
+    <div class="main"><div class="split">
+      <div class="left"><h3>Danh sách (3)</h3><input class="search" placeholder="Lọc theo id / status…">
+        <button class="row sel"><div><b style="font-size:13px">a1b2c3d4…</b><br><small>running · rev 2</small></div><span class="st">running</span></button>
+        <button class="row"><div><b style="font-size:13px">e5f6a7b8…</b><br><small>queued · rev 1</small></div><span class="st gray">queued</span></button>
+        <button class="row"><div><b style="font-size:13px">c9d0e1f2…</b><br><small>failed · TIMEOUT</small></div><span class="st red">failed</span></button>
+      </div>
+      <div class="right"><h3 class="lbl">Chi tiết + hành động</h3><div class="big">a1b2c3d4-e5f6-7890-abcd-ef1234567890</div>
+        <div class="kv"><span class="pill">running</span><span class="pill">rev 2</span><span class="pill">tab 0 · autonomous</span></div>
+        <div class="foot"><button class="btn">Dừng</button><button class="btn">Chờ dừng</button><button class="btn">Restart</button><button class="btn">Resume</button><button class="btn primary">Duyệt</button><button class="btn">Thu hồi</button></div>
+        <div class="evt">#41 step started · import · 12:01:03</div><div class="evt">#42 step done · import ok 200ms</div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ============ LIVE ============ -->
+  <section class="page" id="p-live">
+    <div class="head"><div><h1>Giám sát live</h1><p>Nhiệm vụ capability qua <b>POST /tasks/run-message</b>. BE sở hữu state; chuyển trang không mất task.</p></div>
+    <div class="acts"><button class="btn primary" onclick="go('tasks')">Mở tác vụ</button></div></div>
+    <div class="crumb">Miro / <b>Giám sát live</b></div>
+    <div class="main">
+      <div class="panel"><h3>Giao việc</h3>
+        <div class="formrow"><input class="input" placeholder="VD: tim kiem tiktok 5 video" style="flex:3"><input class="input" placeholder="tab_id" value="0" style="max-width:90px"><input class="input" placeholder="limit" value="5" style="max-width:90px"><button class="btn primary">Giao việc</button></div>
+      </div>
+      <div class="panel"><h3>Phân tích video (Manual Control)</h3><div class="sub">Dán URL video TikTok — Miro tự phân tích.</div>
+        <div class="formrow"><input class="input" placeholder="https://www.tiktok.com/@.../video/..." style="flex:3"><button class="btn">Phân tích video</button></div>
+        <div class="formrow"><button class="btn sm">Tìm kiếm mẫu</button><button class="btn sm">Kiểm tra tài khoản</button></div>
+      </div>
+      <div class="panel"><h3>Task mới nhất (BE)</h3>
+        <table class="t"><tr><th>ID</th><th>Status</th><th>Evidence</th><th></th></tr>
+        <tr><td><b>a1b2c3d4…</b></td><td><span class="st">running</span></td><td>có evidence</td><td><button class="btn sm" onclick="go('tasks')">Mở</button></td></tr>
+        <tr><td><b>e5f6a7b8…</b></td><td><span class="st gray">queued</span></td><td>—</td><td><button class="btn sm" onclick="go('tasks')">Mở</button></td></tr></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUBLISHING ============ -->
+  <section class="page" id="p-publishing">
+    <div class="head"><div><h1>Xuất bản</h1><p>Threads BE-first: prepare → approve → publish <b>dry-run</b> → reconcile. Post thật chỉ sau approval tươi.</p></div>
+    <div class="acts"><button class="btn primary">Reconcile read-only</button></div></div>
+    <div class="crumb">Miro / <b>Xuất bản</b></div>
+    <div class="main">
+      <div class="panel"><h3>Luồng Threads</h3>
+        <div class="formrow"><input class="input" placeholder="Nội dung bài" style="flex:3"></div>
+        <div class="formrow"><input class="input" placeholder="owner (vd haodaojrk5)"><input class="input" placeholder="shortcode"><input class="input" placeholder="render_id"></div>
+        <div class="formrow"><button class="btn">1. Approve</button><button class="btn">2. Publish dry-run</button><button class="btn">3. Reconcile</button></div>
+        <p class="note">Dry-run mặc định (allow_post=false). UNKNOWN → chỉ Reconcile, không đăng lại.</p>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h3>Batch đã gửi (1)</h3><table class="t"><tr><th>ID</th><th>Nền tảng</th><th>Trạng thái</th></tr><tr><td>pub-1042</td><td>threads</td><td><span class="st">dry-run</span></td></tr></table></div>
+        <div class="panel"><h3>Receipt / đối soát (0)</h3><div class="empty">Chưa có receipt — đối soát qua Reconcile.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCHEDULES ============ -->
+  <section class="page" id="p-schedules">
+    <div class="head"><div><h1>Lịch hẹn</h1><p>Day-plan từ BE — ensure / active / paused thật.</p></div>
+    <div class="acts"><button class="btn">Ensure day-plan</button><button class="btn primary">Tạm dừng</button></div></div>
+    <div class="crumb">Miro / <b>Lịch hẹn</b></div>
+    <div class="stats">
+      <div class="card"><h4>Ngày</h4><div class="bign" style="font-size:22px">2026-11-27</div><div class="sub">status: active</div></div>
+      <div class="card"><h4>Slots</h4><div class="bign">6</div><div class="sub">tổng suất</div></div>
+      <div class="card"><h4>Pending</h4><div class="bign">4</div><div class="sub">chưa chạy</div></div>
+      <div class="card"><h4>Unknown</h4><div class="bign">0</div><div class="sub">chờ reconcile</div></div>
+    </div>
+    <div class="main"><div class="panel"><h3>Suất trong ngày</h3>
+      <table class="t"><tr><th>Suất</th><th>Nền tảng</th><th>Trạng thái</th></tr>
+      <tr><td>slot-1 · 08:00</td><td>threads</td><td><span class="st green">done</span></td></tr>
+      <tr><td>slot-2 · 12:00</td><td>tiktok</td><td><span class="st green">done</span></td></tr>
+      <tr><td>slot-3 · 18:00</td><td>threads</td><td><span class="st gray">pending</span></td></tr></table>
+    </div></div>
+  </section>
+
+  <!-- ============ BROWSER ============ -->
+  <section class="page" id="p-browser">
+    <div class="head"><div><h1>Trình duyệt</h1><p>Tab live duy nhất từ BE bridge — read-only, không tự mở tab.</p></div>
+    <div class="acts"><button class="btn">Tải lại</button></div></div>
+    <div class="crumb">Miro / <b>Trình duyệt</b></div>
+    <div class="stats">
+      <div class="card"><h4>Tabs (BE)</h4><div class="bign" style="color:#3b32f0">2</div><div class="sub">bridge.tabs</div></div>
+      <div class="card"><h4>Wiring</h4><div class="bign" style="font-size:22px">OK</div><div class="sub">connected</div></div>
+      <div class="card"><h4>Lỗi bridge</h4><div class="bign" style="font-size:22px">Không</div><div class="sub">—</div></div>
+      <div class="card"><h4>BE</h4><div class="bign" style="font-size:22px">OK</div><div class="sub">:8770</div></div>
+    </div>
+    <div class="main"><div class="panel"><h3>Tab đang mở (2)</h3>
+      <div class="row" style="cursor:default;margin-top:10px"><div><b>tab 0</b> · Profile 20 · Miro — Tổng quan</div></div>
+      <div class="row" style="cursor:default"><div><b>tab 3</b> · Profile 20 · TikTok search KANS 377</div></div>
+      <p class="note">Mọi thao tác trình duyệt phải qua Browser Gateway (read_via_eye / write_via_adapter). FE không điều khiển tab trực tiếp.</p>
+    </div></div>
+  </section>
+
+  <!-- ============ RUNTIME ============ -->
+  <section class="page" id="p-runtime">
+    <div class="head"><div><h1>Runtime</h1><p>Launcher + BE + Bridge + Extension. BE sở hữu state, FE chỉ đọc.</p></div></div>
+    <div class="crumb">Miro / <b>Runtime</b></div>
+    <div class="stats">
+      <div class="card"><h4>BE</h4><div class="bign" style="font-size:22px">healthy</div><div class="sub">trạng thái BE</div></div>
+      <div class="card"><h4>Wiring</h4><div class="bign" style="font-size:22px">OK</div><div class="sub">connected</div></div>
+      <div class="card"><h4>Bridge tabs</h4><div class="bign" style="color:#3b32f0">2</div><div class="sub">2 tab</div></div>
+      <div class="card"><h4>Tasks BE</h4><div class="bign">12</div><div class="sub">12 task</div></div>
+    </div>
+    <div class="main"><div class="panel"><h3>Tab đang quản lý</h3>
+      <div class="row" style="cursor:default;margin-top:10px"><div><b>tab 0</b> — Profile 20 — Miro UI</div></div>
+      <div class="row" style="cursor:default"><div><b>tab 3</b> — Profile 20 — TikTok search</div></div>
+      <div class="formrow"><button class="btn primary" onclick="go('live')">Giao việc cho Miro</button></div>
+    </div></div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="page" id="p-projects">
+    <div class="head"><div><h1>Dự án</h1><p>Library + chi tiết project từ BE thật.</p></div><div class="acts"><button class="btn">Tải lại</button></div></div>
+    <div class="crumb">Miro / <b>Dự án</b></div>
+    <div class="stats">
+      <div class="card"><h4>Projects (BE)</h4><div class="bign" style="color:#3b32f0">3</div><div class="sub">library</div></div>
+      <div class="card"><h4>Đã chọn</h4><div class="bign" style="font-size:20px">p1…</div><div class="sub">chi tiết project</div></div>
+      <div class="card"><h4>Revision</h4><div class="bign">4</div><div class="sub">expected_revision</div></div>
+      <div class="card"><h4>BE</h4><div class="bign" style="font-size:22px">OK</div><div class="sub">:8770</div></div>
+    </div>
+    <div class="main"><div class="split">
+      <div class="left"><h3>Danh sách</h3>
+        <button class="row sel"><div><b>KANS 377 TikTok</b><br><small>p1 · 5 video</small></div></button>
+        <button class="row"><div><b>Threads dry-run</b><br><small>p2 · text-only</small></div></button>
+      </div>
+      <div class="right"><h3 class="lbl">Chi tiết</h3><div class="big">KANS 377 TikTok (p1)</div>
+      <div class="kv"><span class="pill">rev 4</span><span class="pill">5 video</span><span class="pill">2 renders</span></div>
+      <div class="foot"><button class="btn">Mở Editor</button><button class="btn">Render</button><button class="btn primary">Duyệt</button></div></div>
+    </div></div>
+  </section>
+
+  <!-- ============ MEDIA ============ -->
+  <section class="page" id="p-media">
+    <div class="head"><div><h1>Media</h1><p>Studio project/media từ BE — render/dub qua media_intel.</p></div><div class="acts"><button class="btn primary">Tải project</button></div></div>
+    <div class="crumb">Miro / <b>Media</b></div>
+    <div class="main">
+      <div class="panel"><h3>Studio</h3><div class="formrow"><input class="input" placeholder="video_id" value="vid-kans377-01" style="flex:2"></div>
+      <table class="t"><tr><th>Đoạn</th><th>Thời lượng</th><th>Nhãn</th></tr>
+      <tr><td>seg-1</td><td>0:00 – 0:38</td><td>intro drill mix</td></tr>
+      <tr><td>seg-2</td><td>0:38 – 1:12</td><td>drop + caption</td></tr></table>
+      <p class="note">Mọi phân tích media đi qua adapter media_intel duy nhất.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section class="page" id="p-research">
+    <div class="head"><div><h1>Nghiên cứu</h1><p>Tìm kiếm + phân tích video từ BE thật.</p></div><div class="acts"><button class="btn primary">Tìm kiếm</button></div></div>
+    <div class="crumb">Miro / <b>Nghiên cứu</b></div>
+    <div class="main">
+      <div class="panel"><h3>Truy vấn</h3><div class="formrow"><input class="input" placeholder="Nhập truy vấn…" value="KANS 377 tiktok" style="flex:3"></div></div>
+      <div class="grid2">
+        <div class="panel"><h3>Kết quả (3)</h3><div class="evt">@baotangnhac · Drill mix 38s · 97.4K likes</div><div class="evt">@kansfan · compilation · 12K likes</div><div class="evt">@djroom · remix · 8K likes</div></div>
+        <div class="panel"><h3>Nguồn</h3><div class="evt">tiktok search · bridge tab 3 · 12:01</div><div class="evt">frames: metadata_only (chưa phân tích khung hình)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORKFLOWS ============ -->
+  <section class="page" id="p-workflows">
+    <div class="head"><div><h1>Quy trình</h1><p>Danh sách workflow — BE chưa có endpoint riêng, hiển thị trung thực.</p></div></div>
+    <div class="crumb">Miro / <b>Quy trình</b></div>
+    <div class="main"><div class="panel"><div class="empty">BE chưa có API workflows riêng. Trang này giữ trống trung thực — không tạo workflow mẫu.</div></div></div>
+  </section>
+
+  <!-- ============ KNOWLEDGE ============ -->
+  <section class="page" id="p-knowledge">
+    <div class="head"><div><h1>Tri thức</h1><p>Kho tri thức — BE chưa có endpoint riêng, hiển thị trung thực.</p></div></div>
+    <div class="crumb">Miro / <b>Tri thức</b></div>
+    <div class="main"><div class="panel"><div class="empty">BE chưa có API knowledge riêng. Trang này giữ trống trung thực — không tạo tài liệu mẫu.</div></div></div>
+  </section>
+
+  <!-- ============ ACTIVITY ============ -->
+  <section class="page" id="p-activity">
+    <div class="head"><div><h1>Hoạt động</h1><p>Nhật ký từ events task BE — không bịa log.</p></div></div>
+    <div class="crumb">Miro / <b>Hoạt động</b></div>
+    <div class="stats">
+      <div class="card"><h4>Tasks theo dõi</h4><div class="bign" style="color:#3b32f0">12</div><div class="sub">recent 50</div></div>
+      <div class="card"><h4>Có lỗi</h4><div class="bign">1</div><div class="sub">error != null</div></div>
+      <div class="card"><h4>Có evidence</h4><div class="bign">6</div><div class="sub">đã đối soát</div></div>
+      <div class="card"><h4>BE</h4><div class="bign" style="font-size:22px">OK</div><div class="sub">:8770</div></div>
+    </div>
+    <div class="main"><div class="panel"><h3>Dòng thời gian</h3>
+      <div class="evt"><b>a1b2c3d4…</b> · running · 12:01:03</div>
+      <div class="evt"><b>e5f6a7b8…</b> · queued · 11:58:41</div>
+      <div class="evt"><b>c9d0e1f2…</b> · failed TIMEOUT · 11:42:10</div>
+    </div></div>
+  </section>
+
+  <!-- ============ INTEGRATIONS ============ -->
+  <section class="page" id="p-integrations">
+    <div class="head"><div><h1>Tích hợp</h1><p>Kết nối tài khoản + registry nền tảng từ BE thật.</p></div><div class="acts"><button class="btn">Tải lại</button></div></div>
+    <div class="crumb">Miro / <b>Tích hợp</b></div>
+    <div class="stats">
+      <div class="card"><h4>Accounts (BE)</h4><div class="bign" style="color:#3b32f0">3</div><div class="sub">connections/accounts</div></div>
+      <div class="card"><h4>Platforms</h4><div class="bign" style="font-size:22px">5</div><div class="sub">registry versioned</div></div>
+      <div class="card"><h4>Verify</h4><div class="bign" style="font-size:22px">tab thật</div><div class="sub">không mock</div></div>
+      <div class="card"><h4>Post thật</h4><div class="bign" style="font-size:22px">gated</div><div class="sub">sau REA Q1–Q10</div></div>
+    </div>
+    <div class="main"><div class="panel"><h3>Tài khoản (3)</h3>
+      <table class="t"><tr><th>Platform</th><th>Account</th><th>Trạng thái</th><th>Mặc định</th></tr>
+      <tr><td>tiktok</td><td><b>kemkhongta</b></td><td><span class="st green">verified</span></td><td>default</td></tr>
+      <tr><td>threads</td><td><b>haodaojrk5</b></td><td><span class="st green">verified</span></td><td></td></tr>
+      <tr><td>facebook</td><td><b>Quang Dao</b></td><td><span class="st gray">pending</span></td><td></td></tr></table>
+    </div></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="page" id="p-settings">
+    <div class="head"><div><h1>Cài đặt</h1><p>Cài đặt FE cục bộ — credential chỉ lưu ref, không plaintext.</p></div></div>
+    <div class="crumb">Miro / <b>Cài đặt</b></div>
+    <div class="main">
+      <div class="panel"><h3>Liên kết nhanh</h3>
+        <div class="formrow"><button class="btn">Kết nối tài khoản</button><button class="btn">Nền tảng</button></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h3>Giao diện</h3><div class="formrow"><select class="input"><option>Sáng (mặc định v2)</option><option>Tối</option></select></div></div>
+        <div class="panel"><h3>Ngôn ngữ</h3><div class="formrow"><select class="input"><option>Tiếng Việt</option><option>English</option></select></div></div>
+      </div>
+      <div class="panel"><div class="empty">Mọi secret BE từ chối plaintext (CREDENTIAL_PLAINTEXT_DENIED).</div></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const EXTRA=[["live","Giám sát live"],["runtime","Runtime"],["projects","Dự án"],["media","Media"],["research","Nghiên cứu"],["workflows","Quy trình"],["knowledge","Tri thức"],["activity","Hoạt động"],["integrations","Tích hợp"],["settings","Cài đặt"]];
+const menu=document.getElementById('moremenu');
+menu.innerHTML=EXTRA.map(([p,l])=>`<a data-p="${p}" onclick="go('${p}')">${l}</a>`).join('');
+function toggleMenu(e){e.stopPropagation();menu.style.display=menu.style.display==='block'?'none':'block';}
+document.addEventListener('click',()=>menu.style.display='none');
+function go(p){
+  document.querySelectorAll('.page').forEach(s=>s.classList.remove('on'));
+  const sec=document.getElementById('p-'+p); if(sec)sec.classList.add('on');
+  document.querySelectorAll('#mainnav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  menu.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y tế Youcare — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#3b32f0;--ink:#191a2e;--mut:#6f7194;--line:#eceaf4;--bg:#f4f3fa;--dark:#191a33;--purple:#5b54f5;--radius:20px}
+body{font-family:"Inter",system-ui,sans-serif;background:#e9e7f5;min-height:100vh;padding:22px;color:var(--ink)}
+.shell{max-width:1560px;margin:0 auto;background:#fff;border-radius:26px;box-shadow:0 30px 80px rgba(80,80,180,.25);overflow:hidden}
+/* header */
+.top{display:flex;align-items:center;gap:14px;padding:14px 26px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mk{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#7b6cf8,#3b32f0);display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
+.logo b{font-size:20px}.logo small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
+.hnum{border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:600;margin-left:14px}
+.tabs{margin:0 auto;background:var(--dark);border-radius:999px;display:flex;gap:4px;padding:5px}
+.tabs a{color:#cfd0e6;text-decoration:none;font-size:14px;font-weight:500;padding:10px 26px;border-radius:999px}
+.tabs a.on{background:var(--purple);color:#fff;font-weight:700}
+.hicons{display:flex;gap:8px;align-items:center}
+.hic{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;background:#fff;font-size:17px}
+.hic.bell{position:relative}.hic.bell::after{content:"";position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:#ff3b30}
+.hic img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+/* hello */
+.hello{display:flex;align-items:center;gap:14px;padding:18px 26px 6px}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:#fff}
+.hello h1{font-size:36px;font-weight:800;letter-spacing:-.02em}
+.hello p{color:var(--mut);font-size:14px;margin-top:2px}
+.hr{margin-left:auto;display:flex;gap:10px}
+.btn{border-radius:999px;padding:13px 24px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 18px rgba(59,50,240,.35)}
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1.35fr;gap:16px;padding:14px 26px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:#fff;position:relative}
+.card h4{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.tag-ic{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;border:1.5px solid #ff6b5e;color:#ff6b5e;display:grid;place-items:center;font-weight:800}
+.bign{font-size:31px;font-weight:800;letter-spacing:-.01em;margin:10px 0 6px}
+.delta{font-size:13.5px}.delta b{font-weight:700}.delta.up b{color:#e5484d}.delta.up2 b{color:#5b54f5}.delta.dn b{color:#12a594}
+.bars{display:flex;gap:12px;align-items:end;height:120px;margin-top:12px;color:#9a9cb5;font-size:11px}
+.bars div{flex:1;text-align:center}.bars i{display:block;border-radius:6px;background:linear-gradient(180deg,#b9b4fd,#4a3ff2);margin-bottom:6px}
+.linechart{margin-top:8px}
+.payrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.pay{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font-size:13px;font-weight:700}
+.pay small{display:block;font-weight:500;color:var(--mut);margin-top:6px}
+.pay.sel{background:linear-gradient(180deg,#6a62f7,#3b32f0);color:#fff;border:0}.pay.sel small{color:#dcd9ff}
+.ext{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:#fff}
+.dlbtn{position:absolute;right:16px;bottom:16px;background:var(--dark);color:#fff;border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:600}
+.kv-pill{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mut)}
+/* filters */
+.filters{display:flex;gap:10px;align-items:center;padding:6px 26px 14px;flex-wrap:wrap}
+.filters b{font-size:15px}.fcount{background:var(--dark);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;font-size:12px;margin-left:6px}
+.f{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;background:#fff;display:inline-flex;gap:10px;align-items:center;color:var(--ink)}
+.f input{border:0;outline:0;font-size:14px;width:130px}
+/* bottom */
+.bottom{margin:0 26px 26px;background:var(--dark);border-radius:24px;padding:22px;display:grid;grid-template-columns:400px 1fr;gap:18px;color:#fff}
+.btitle{font-size:21px;font-weight:700;margin-bottom:12px}
+.ilist{display:grid;gap:8px}
+.irow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;font-size:14px}
+.irow img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.irow small{color:#a8a9c6}.irow .amt{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap}
+.st{border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;background:#2c2e55;color:#cfd0e6}
+.irow.sel{background:var(--purple)}.irow.sel small{color:#dcd9ff}.irow.sel .st{background:#fff;color:var(--ink)}
+.detail{background:linear-gradient(180deg,#6f66f7,#4c43ef);border-radius:20px;padding:24px;position:relative}
+.dtabs{display:flex;gap:0;background:#fff;border-radius:14px;padding:4px;width:max-content;margin:-46px 0 18px 40px;color:var(--ink)}
+.dtabs span{padding:9px 20px;border-radius:10px;font-size:14px;font-weight:600}.dtabs span.on{background:var(--blue);color:#fff}
+.dgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:14px}
+.dgrid small{color:#d5d3ff}.dgrid .co{font-size:26px;font-weight:800}
+.doc{display:flex;gap:10px;align-items:center}.doc img{width:46px;height:46px;border-radius:50%}
+.boxes{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:16px}
+.box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;font-size:14px}
+.box b{font-size:19px}.box.dash{border-style:dashed;display:grid;place-items:center;text-align:center;color:#e6e4ff}
+.dfoot{display:flex;align-items:center;gap:14px;margin-top:18px;border-top:1px solid rgba(255,255,255,.25);padding-top:16px;font-size:14px}
+.dfoot b{font-size:19px;white-space:nowrap}
+.cbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;color:#fff}
+.wbtn{margin-left:auto;background:#fff;border-radius:999px;padding:13px 26px;font-weight:700;color:var(--ink);border:0;font-size:14px;cursor:pointer}
+.ticon{position:absolute;top:18px;right:18px;display:flex;gap:8px}.ticon span{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center}
+@media(max-width:1150px){.stats{grid-template-columns:1fr 1fr}.bottom{grid-template-columns:1fr}.tabs{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="top">
+<div class="logo"><span class="mk">N</span><span><b>Y tế Youcare</b><small>Chăm sóc sức khỏe, đồng hành cùng bạn</small></span></div>
+<span class="hnum">80</span>
+<nav class="tabs"><a href="#">Tổng quan</a><a href="#">Bệnh nhân</a><a href="#" class="on">Lịch hẹn</a><a href="#">Báo cáo</a></nav>
+<div class="hicons"><span class="hic">🗒</span><span class="hic">📇</span><span class="hic">📅</span><span class="hic">📤</span><span class="hic">👥</span><span class="hic bell">🔔</span><span class="hic">⚙</span><span class="hic"><img src="https://i.pravatar.cc/80?img=13"></span></div>
+</div>
+<div class="hello"><span class="back">←</span><div><h1>Chào buổi sáng, Selena!</h1><p>Quản lý và theo dõi mọi hoạt động khám chữa bệnh tại một nơi.</p></div>
+<div class="hr"><button class="btn">⚙ Bố cục</button><button class="btn primary">＋ Khám mới</button></div></div>
+<div class="stats">
+<div class="card"><h4>Báo cáo sức khỏe<br>chờ xử lý</h4><span class="tag-ic">!</span><div class="bign">24,850.00 ₫</div><p class="delta up"><b>↑ Tăng 12,5%</b> so với tháng trước</p><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=60&auto=format&fit=crop" style="width:100%;border-radius:12px;margin-top:12px;height:110px;object-fit:cover" alt="desk"></div>
+<div class="card"><h4>Tin từ bác sĩ</h4><span class="tag-ic" style="border-color:#5b54f5;color:#5b54f5">📅</span><div class="bign">142,560.00 ₫</div><p class="delta up2"><b>↑ Tăng 8,2%</b> so với tháng trước</p><div class="bars"><div><i style="height:24px"></i>T1</div><div><i style="height:48px"></i>T2</div><div><i style="height:72px"></i>T3</div><div><i style="height:62px"></i>T4</div><div><i style="height:56px"></i>T5</div><div><i style="height:88px"></i>T6</div><div><i style="height:112px"></i>T6</div></div></div>
+<div class="card"><h4>Thông tin hôm nay</h4><span class="tag-ic" style="border-color:#12a594;color:#12a594">◷</span><div class="bign">16 <small style="font-size:18px;font-weight:600">ngày</small></div><p class="delta dn"><b>↓ Giảm 2 ngày</b> so với tháng trước</p><svg class="linechart" viewBox="0 0 300 130" width="100%" height="130"><polyline points="0,120 30,100 60,95 80,96 100,88 140,80 160,80 200,60 230,58 260,35 295,12" fill="none" stroke="#5b54f5" stroke-width="2.5"/><g fill="#fff" stroke="#5b54f5" stroke-width="2.5"><circle cx="30" cy="100" r="4"/><circle cx="60" cy="95" r="4"/><circle cx="80" cy="96" r="4"/><circle cx="100" cy="88" r="4"/><circle cx="140" cy="80" r="4"/><circle cx="160" cy="80" r="4"/><circle cx="200" cy="60" r="4"/><circle cx="230" cy="58" r="4"/><circle cx="260" cy="35" r="4"/></g></svg></div>
+<div class="card"><h4>Xu hướng sức khỏe</h4><span class="ext">↗</span><div class="bign">186,540.00 ₫ <span class="kv-pill">Kỳ vọng</span></div><div class="payrow"><div class="pay">•••• 4242<small>Visa</small></div><div class="pay sel">•••• 6789<small>Stripe</small></div><div class="pay">•••• 1234<small>PayPal</small></div></div><span class="dlbtn">Tải dữ liệu</span></div>
+</div>
+<div class="filters"><b>Bộ lọc <span class="fcount">2</span></b><span class="f">Bệnh nhân ⌄</span><span class="f">Tất cả trạng thái ⌄</span><span class="f">Tất cả bác sĩ ⌄</span><span class="f">Tháng 11/2023 📅</span><span class="f">Tháng 12/2023 📅</span><span class="f"><input placeholder="Tìm hồ sơ y tế..."> 🔍</span></div>
+<div class="bottom">
+<div><div class="btitle">Báo cáo sức khỏe bệnh nhân</div><div class="ilist">
+<div class="irow"><img src="https://i.pravatar.cc/88?img=47"><div><b># INV-1001</b><br><small>Trong 2 ngày</small></div><span class="st">Chưa gửi</span><span class="amt">68,750.00 ₫</span></div>
+<div class="irow"><img src="https://i.pravatar.cc/88?img=13"><div><b># INV-1002</b><br><small>Trong 4 ngày</small></div><span class="st">Đã xem</span><span class="amt">21,480.00 ₫</span></div>
+<div class="irow sel"><img src="https://i.pravatar.cc/88?img=12"><div><b># INV-1003</b><br><small>Trong 5 ngày</small></div><span class="st">Chưa gửi</span><span class="amt">47,980.00 ₫</span></div>
+<div class="irow"><img src="https://i.pravatar.cc/88?img=32"><div><b># INV-1004</b><br><small>Trong 16 ngày</small></div><span class="st">Đã xem</span><span class="amt">55,230.00 ₫</span></div>
+<div class="irow"><img src="https://i.pravatar.cc/88?img=59"><div><b># INV-1005</b><br><small>Trong 19 ngày</small></div><span class="st">Đã xem</span><span class="amt">6,880.00 ₫</span></div>
+</div></div>
+<div class="detail"><div class="dtabs"><span>Tất cả hồ sơ</span><span>Nhập 3</span><span class="on">Chờ xử lý 5</span></div>
+<div class="ticon"><span>🗒</span><span>⋮</span></div>
+<div class="dgrid"><div><small>Hồ sơ y tế</small><div style="font-size:26px;font-weight:800"># INV-1003 <span class="st">Chưa gửi</span></div></div><div><small>Công ty</small><div class="co">BrightWave 🌊</div></div><div><small>Bác sĩ chính</small><div class="doc"><img src="https://i.pravatar.cc/92?img=13"><div><b>James Carter</b><br><small>Giám đốc chuyên môn</small></div></div></div></div>
+<div class="boxes"><div class="box"><b>15,990.00 ₫ ↗</b><br>Tiền sử bệnh</div><div class="box"><b>21,250.00 ₫ ↗</b><br>Thuốc đang dùng</div><div class="box"><b>10,740.00 ₫ ↗</b><br>Dị ứng</div><div class="box dash">＋<br>Thêm thông tin</div></div>
+<div class="dfoot"><span>Tổng phụ<br><b>47,980.00 ₫</b></span><span>Tổng cộng<br><b>47,980.00 ₫</b></span><span>Số dư đến hạn<br><b>47,980.00 ₫</b></span><span style="margin-left:auto;display:flex;gap:10px;align-items:center"><span class="cbtn">🔗</span><span class="cbtn">📅</span><button class="wbtn">Xem chi tiết</button></span></div>
+</div>
+</div>
+</div>
+</body>
+</html>

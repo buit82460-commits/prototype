@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miro — Prototype Tác vụ (v2)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#e7e5f6;font-family:Inter,system-ui,sans-serif;color:#17182e;min-height:100vh;padding:22px}
+.frame{max-width:1440px;margin:0 auto;background:#fff;border-radius:24px;box-shadow:0 24px 70px rgba(90,90,180,.22);overflow:hidden}
+/* top bar: 1 hàng duy nhất, gọn */
+.top{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid #eeedf6}
+.logo{display:flex;align-items:center;gap:10px}
+.mk{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#7b6cf8,#3b32f0);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+.logo b{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.logo small{display:block;font-size:11px;color:#7a7b96;font-weight:500}
+.nav{margin:0 auto;background:#16172e;border-radius:999px;display:flex;gap:2px;padding:4px}
+.nav a{color:#c9cadb;text-decoration:none;font-size:13.5px;font-weight:500;padding:9px 22px;border-radius:999px;white-space:nowrap}
+.nav a.on{background:#5b54f5;color:#fff;font-weight:700}
+.icons{display:flex;gap:8px}
+.ic{width:38px;height:38px;border-radius:11px;border:1px solid #eeedf6;display:grid;place-items:center;background:#fff;font-size:16px;color:#333}
+/* page head: title vừa, không khổng lồ */
+.head{display:flex;align-items:flex-end;gap:16px;padding:22px 28px 4px}
+.head h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.head p{color:#7a7b96;font-size:13.5px;margin-top:3px}
+.head .acts{margin-left:auto;display:flex;gap:10px}
+.btn{border-radius:999px;padding:11px 22px;border:1px solid #e4e3f2;background:#fff;font-weight:600;font-size:13.5px;font-family:inherit;cursor:pointer;color:#17182e}
+.btn.primary{background:#3b32f0;border-color:#3b32f0;color:#fff;box-shadow:0 8px 18px rgba(59,50,240,.3)}
+/* subnav: bỏ hẳn hàng pill thứ 2 — gộp vào breadcrumb mảnh */
+.crumb{padding:10px 28px 0;font-size:12.5px;color:#9a9bb5}
+.crumb b{color:#3b32f0}
+/* stats: số to vừa, skeleton đẹp khi loading */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:14px 28px}
+.card{border:1px solid #eeedf6;border-radius:16px;padding:16px 18px;background:#fff}
+.card h4{font-size:13px;font-weight:600;color:#17182e}
+.bign{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.sub{font-size:12.5px;color:#7a7b96}
+.skel{height:34px;width:90px;border-radius:8px;background:linear-gradient(90deg,#eee,#f7f7fb,#eee);background-size:200% 100%;animation:sh 1.2s infinite;margin:8px 0 4px}
+@keyframes sh{to{background-position:-200% 0}}
+/* main: panel sáng, không đen thùi */
+.main{margin:6px 28px 28px;border:1px solid #eeedf6;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:400px 1fr;min-height:480px}
+.left{border-right:1px solid #eeedf6;padding:18px;display:flex;flex-direction:column;gap:10px;background:#fbfbff}
+.left h3{font-size:15px;font-weight:700}
+.search{border:1px solid #e2e1f0;border-radius:11px;padding:10px 13px;font-size:13px;font-family:inherit;width:100%;background:#fff;color:#17182e}
+.row{display:flex;align-items:center;gap:10px;border:1px solid #eeedf6;background:#fff;border-radius:13px;padding:11px 13px;cursor:pointer;text-align:left;font-family:inherit;width:100%}
+.row small{color:#7a7b96}.row.sel{border-color:#3b32f0;box-shadow:0 0 0 2px rgba(59,50,240,.15)}
+.st{margin-left:auto;font-size:11.5px;font-weight:700;background:#eef0ff;color:#3b32f0;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.empty{border:1.5px dashed #cfcde4;border-radius:13px;padding:22px;text-align:center;color:#7a7b96;font-size:13px;background:#fff}
+.right{padding:22px;background:#fff}
+.right h3{font-size:13px;font-weight:600;color:#7a7b96;text-transform:uppercase;letter-spacing:.06em}
+.big{font-size:19px;font-weight:800;margin:10px 0;word-break:break-all}
+.kv{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pill{background:#f1f1fa;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600}
+.foot{display:flex;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid #eeedf6;flex-wrap:wrap}
+.evt{font-size:12.5px;color:#555;background:#f6f6fc;border-radius:9px;padding:8px 12px;margin-top:8px}
+@media(max-width:1100px){.stats{grid-template-columns:1fr 1fr}.main{grid-template-columns:1fr}.left{border-right:0;border-bottom:1px solid #eeedf6}.nav{display:none}}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="top">
+    <div class="logo"><span class="mk">M</span><span><b>Miro</b><small>Không gian vận hành AI</small></span></div>
+    <nav class="nav">
+      <a href="#">Tổng quan</a><a href="#" class="on">Tác vụ</a><a href="#">Xuất bản</a><a href="#">Lịch hẹn</a><a href="#">Trình duyệt</a>
+    </nav>
+    <div class="icons"><span class="ic">⌕</span><span class="ic">🔔</span><span class="ic">⚙</span></div>
+  </div>
+
+  <div class="head">
+    <div><h1>Tác vụ</h1><p>BE sở hữu state qua <b>GET /tasks/recent</b> — stop / restart / resume / approve thật, không mock.</p></div>
+    <div class="acts"><button class="btn">Tải lại</button><button class="btn primary">+ Tác vụ mới</button></div>
+  </div>
+  <div class="crumb">Miro / <b>Tác vụ</b> · Giám sát live · Runtime · Dự án · Media · … (menu còn lại trong ⋯ )</div>
+
+  <div class="stats">
+    <div class="card"><h4>Tổng (BE)</h4><div class="bign">12</div><div class="sub">50 tác vụ gần nhất</div></div>
+    <div class="card"><h4>Đang hoạt động</h4><div class="bign">3</div><div class="sub">running + queued</div></div>
+    <div class="card"><h4>Đã chọn</h4><div class="skel"></div><div class="sub">đang tải chi tiết…</div></div>
+    <div class="card"><h4>Sự kiện</h4><div class="bign">8</div><div class="sub">events realtime task đã chọn</div></div>
+  </div>
+
+  <div class="main">
+    <div class="left">
+      <h3>Danh sách (3)</h3>
+      <input class="search" placeholder="Lọc theo id / status…">
+      <button class="row sel"><div><b style="font-size:13px">a1b2c3d4…</b><br><small>running · rev 2</small></div><span class="st">running</span></button>
+      <button class="row"><div><b style="font-size:13px">e5f6a7b8…</b><br><small>queued · rev 1</small></div><span class="st">queued</span></button>
+      <button class="row"><div><b style="font-size:13px">c9d0e1f2…</b><br><small>failed · TIMEOUT</small></div><span class="st" style="background:#fdeaea;color:#c0392b">failed</span></button>
+    </div>
+    <div class="right">
+      <h3>Chi tiết + hành động</h3>
+      <div class="big">a1b2c3d4-e5f6-7890-abcd-ef1234567890</div>
+      <div class="kv"><span class="pill">running</span><span class="pill">rev 2</span><span class="pill">tab 0 · autonomous</span></div>
+      <div class="foot">
+        <button class="btn">Dừng</button><button class="btn">Chờ dừng</button>
+        <button class="btn">Restart</button><button class="btn">Resume</button>
+        <button class="btn primary">Duyệt</button><button class="btn">Thu hồi</button>
+      </div>
+      <div class="evt">#41 step started · import · 12:01:03</div>
+      <div class="evt">#42 step done · import ok 200ms</div>
+      <p style="margin-top:14px;font-size:12.5px;color:#9a9bb5">BE down → panel này hiện "Không tải được task từ BE" thay vì "Đang tải…" treo. Không bao giờ hiện "…" to xấu giữa thẻ.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

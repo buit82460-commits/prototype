@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DSH Clone — prototype (read-only reconstruction)</title>
+<link rel="stylesheet" href="./tokens.css" />
+<link rel="stylesheet" href="./app.css" />
+</head>
+<body data-theme="light">
+<div id="frame">
+  <aside id="sidebar">
+    <div class="brand"><span class="brand-mark">D</span><span class="brand-name">DeepSeek Harness <em>clone</em></span></div>
+    <button id="new-session">+ New Session</button>
+    <div class="nav-label">Workspaces</div>
+    <ul id="ws-list"></ul>
+    <div class="nav-label">Sessions</div>
+    <ul id="session-list"></ul>
+    <div class="side-foot"><button data-nav="plugins">Plugins</button><button data-nav="settings">Settings</button></div>
+  </aside>
+  <main id="main">
+    <header id="conv-head">
+      <div><div id="sess-title">New Session</div><div id="model-chip">model: deepseek-chat · effort: default</div></div>
+      <div><button id="theme-btn">theme</button><button id="panel-btn">right panel</button></div>
+    </header>
+    <section id="view-conv" class="view">
+      <div id="msgs"><div class="sys">Prototype reconstruction — static only, no backend. Observed layout: 3-column AppFrame (sidebar 280px · main · right 45%).</div></div>
+      <div id="composer"><input id="box" placeholder="Type a message…  (/model /plan)" /><button id="send">Send</button></div>
+    </section>
+    <section id="view-plugins" class="view hidden">
+      <h2>Plugins</h2><div id="plugin-rows"></div>
+    </section>
+    <section id="view-settings" class="view hidden">
+      <h2>Settings</h2>
+      <nav id="set-tabs"></nav>
+      <div id="set-body"></div>
+    </section>
+    <section id="view-traj" class="view hidden">
+      <h2>Trajectory</h2><div id="traj-rows"></div>
+    </section>
+  </main>
+  <aside id="rightbar" class="hidden">
+    <div class="tabs"><button data-rt="files">Files</button><button data-rt="terminal">Terminal</button><button data-rt="plan">Plan</button></div>
+    <div id="right-body"></div>
+  </aside>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi" data-type="place" data-radius="soft" data-buttons="solid" data-motion="on" data-ground="flat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="place">
+<meta name="site-kind" content="other">
+<meta name="page-kind" content="place">
+<title>Miro Café — Quán cà phê rang xay ở Thảo Điền</title>
+<meta name="description" content="Miro Café rang cà phê mỗi sáng, bánh mì nóng từ lò 7 giờ. Không gian gạch mộc, bàn gỗ dài cho người làm việc cả buổi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..600&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p-bg:#ebe5e3; --p-surface:#e1dad7; --p-ink:#2b2622; --p-muted:#655c58;
+  --p-accent:#0f7d45; --p-accent-ink:#fff; --p-action:#0f7d45; --p-action-ink:#fff;
+  --p-inv-bg:#2b2622; --p-inv-ink:#ebe5e3; --p-inv-muted:#a29c99;
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-text:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--p-bg);color:var(--p-ink);font-family:var(--font-text);font-size:17px;line-height:1.6}
+.wrap{max-width:1200px;margin:0 auto;padding:0 48px}
+header.nav{position:fixed;top:0;left:0;right:0;background:var(--p-bg);border-bottom:1px solid #d5cdc9;z-index:50}
+header.nav .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.brand{font-family:var(--font-display);font-weight:600;font-size:22px;letter-spacing:-.02em}
+nav.links{margin-left:auto;display:flex;gap:24px}
+nav.links a{color:var(--p-ink);text-decoration:none;font-size:15px}
+nav.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;background:var(--p-action);color:var(--p-action-ink);border-radius:4px;text-decoration:none;font-weight:500;font-size:16px;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+main{padding-top:72px}
+.hero-photo{width:100%;height:min(480px,53svh);overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-row{display:grid;grid-template-columns:7fr 5fr;gap:40px;padding:40px 0 8px}
+h1{font-family:var(--font-display);font-weight:400;font-size:48px;line-height:1.1;letter-spacing:-.03em}
+.hero-sub{font-size:20px;line-height:1.5;color:var(--p-ink);margin-bottom:24px}
+section.block{padding:72px 0}
+section.block h2{font-family:var(--font-display);font-weight:400;font-size:36px;letter-spacing:-.02em;margin-bottom:8px}
+.lede{font-size:18px;color:var(--p-ink);max-width:60ch;margin-bottom:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--p-surface);border-radius:4px;overflow:hidden;text-decoration:none;color:inherit;display:block}
+.card:hover{transform:translateY(-2px)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .4s}
+.card:hover img{transform:scale(1.02)}
+.card .pad{padding:20px 22px}
+.card h3{font-family:var(--font-display);font-size:21px;font-weight:500;margin-bottom:6px}
+.card p{font-size:16px;color:var(--p-ink)}
+.visit{background:var(--p-inv-bg);color:var(--p-inv-ink);border-radius:4px}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:56px;padding-bottom:56px}
+.visit h2{color:var(--p-inv-ink)}
+.visit .muted{color:var(--p-inv-muted)}
+.moment{font-family:var(--font-display);font-size:clamp(40px,6vw,84px);line-height:1.05;letter-spacing:-.03em;padding:88px 0;text-align:left}
+.moment .strike{color:var(--p-muted)}
+footer.site{background:var(--p-inv-bg);color:var(--p-inv-muted);font-size:14px;padding:40px 0 64px}
+footer.site a{color:var(--p-inv-ink)}
+.credit{margin-top:24px;font-size:13px}
+.bar{position:fixed;bottom:0;left:0;right:0;background:var(--p-inv-bg);padding:12px 16px;display:none;z-index:50}
+.bar .btn{width:100%}
+[data-enter]{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+[data-enter].in{opacity:1;transform:none}
+.develop{filter:grayscale(1) contrast(1.05);transition:filter 1.6s ease}
+.develop.in{filter:none}
+@media(max-width:900px){
+  .wrap{padding:0 20px}
+  .hero-row,.grid3,.grid2,.visit .wrap{grid-template-columns:1fr}
+  h1{font-size:32px}
+  .bar{display:block}
+  body{padding-bottom:72px}
+}
+</style>
+</head>
+<body>
+<!-- plan: kind=place · palette rose-grey-green (warm stone ground, green accent fits a cafe room) · type bricolage · hero place · moment picture-develops -->
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip</a>
+<header class="nav"><div class="wrap">
+  <span class="brand">Miro Café</span>
+  <nav class="links"><a href="#thuc-don">Thực đơn</a><a href="#khong-gian">Không gian</a><a href="#gio">Giờ mở cửa</a></nav>
+</div></header>
+<main id="main">
+  <div class="hero-photo"><img src="https://picsum.photos/seed/mirocafe/1600/900" alt="Bên trong Miro Café buổi sáng"></div>
+  <div class="wrap hero-row" data-enter>
+    <h1>Quán cà phê rang xay ở Thảo Điền</h1>
+    <div><p class="hero-sub">Rang mỗi sáng. Bánh mì nóng từ lò lúc 7 giờ.</p>
+    <a class="btn" href="#gio">Get directions</a></div>
+  </div>
+  <section class="block" id="thuc-don"><div class="wrap">
+    <h2 data-enter>Thực đơn buổi sáng</h2>
+    <p class="lede" data-enter>Cà phê rang tại quán, bánh từ lò đá, nước ép theo mùa. Giá viết trên bảng đen mỗi ngày.</p>
+    <div class="grid3">
+      <a class="card" href="#thuc-don" data-enter><img src="https://picsum.photos/seed/miro-espresso/800/600" alt="Espresso pha máy"><div class="pad"><h3>Cà phê pha máy</h3><p>Espresso, cortado, latte. Hạt Cầu Đất rang medium.</p></div></a>
+      <a class="card" href="#thuc-don" data-enter><img src="https://picsum.photos/seed/miro-pour/800/600" alt="Cà phê pour over"><div class="pad"><h3>Pour over</h3><p>Hai loại hạt single origin, thay theo vụ.</p></div></a>
+      <a class="card" href="#thuc-don" data-enter><img src="https://picsum.photos/seed/miro-banh/800/600" alt="Bánh mì nóng"><div class="pad"><h3>Bánh từ lò đá</h3><p>Croissant, sourdough, banana bread. Ra lò 7 giờ sáng.</p></div></a>
+    </div>
+  </div></section>
+  <section class="visit" id="gio"><div class="wrap">
+    <div data-enter><h2>Giờ mở cửa</h2><p class="muted">Thứ Hai – Chủ Nhật · 7:00 – 21:00</p><p style="margin-top:16px">Buổi sáng đông nhất từ 8 đến 10 giờ. Sau 17 giờ quán yên, hợp để đọc sách.</p></div>
+    <div data-enter><h2>Địa chỉ</h2><p>Đường Xuân Thủy, Thảo Điền</p><p style="margin-top:16px"><a class="btn" href="#gio">Get directions</a></p></div>
+  </div></section>
+  <section id="khong-gian"><div class="wrap">
+    <p class="moment develop" data-enter>Ngồi <span class="strike">cả buổi</span> cũng được.</p>
+  </div></section>
+  <section class="block"><div class="wrap">
+    <h2 data-enter>Không gian quán</h2>
+    <p class="lede" data-enter>Nhà gạch mộc, bàn gỗ dài, ổ cắm ở mọi dãy bàn. Chó mèo được vào sân trước.</p>
+    <div class="grid2">
+      <div class="card" data-enter><img src="https://picsum.photos/seed/miro-room1/900/650" alt="Bàn gỗ dài trong quán"><div class="pad"><h3>Bàn dài cho người làm việc</h3><p>Ổ cắm mỗi chỗ, wifi riêng từng tầng.</p></div></div>
+      <div class="card" data-enter><img src="https://picsum.photos/seed/miro-room2/900/650" alt="Sân trước nhiều cây"><div class="pad"><h3>Sân trước nhiều cây</h3><p>Sáng nắng nhẹ, chiều mát. Chỗ ngồi thấp cho nhóm bạn.</p></div></div>
+    </div>
+  </div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <p><strong style="color:var(--p-inv-ink)">Miro Café</strong> · Đường Xuân Thủy, Thảo Điền · Mở cửa 7:00 – 21:00 hằng ngày</p>
+  <p class="credit">Photographs: stand-in frames via picsum.photos (Unsplash licence) — thay bằng ảnh thật của quán trước khi ra mắt. Fonts: Bricolage Grotesque + Figtree (Google Fonts). Palette rose-grey-green, deal từ taste-skill.</p>
+</div></footer>
+<div class="bar"><a class="btn" href="#gio">Get directions</a></div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('[data-enter]').forEach(el=>io.observe(el));
+requestAnimationFrame(()=>document.querySelector('.hero-row').classList.add('in'));
+</script>
+</body>
+</html>

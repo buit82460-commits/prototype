@@ -1,0 +1,34 @@
+{
+ "orig": {
+  "title": "DeepSeek Harness",
+  "rootHtml": "<div class=\"_boot_u7vgf_3\" data-dsh-boot=\"\"><div class=\"_card_u7vgf_24\"><div class=\"_wordmark_u7vgf_31\">HARNESS</div><div class=\"_failed_u7vgf_72\"><div class=\"_failedTitle_u7vgf_79\">Failed to load plugins</div><div class=\"_failedItem_u7vgf_86\">web boot: window.__ModuleLoader__ bootstrap facade is missing</div></div></div></div>",
+  "bodyBg": "rgb(255, 255, 255)",
+  "bodyColor": "rgb(15, 17, 21)",
+  "bodyFont": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+  "bodyFontSize": "16px",
+  "vars": {
+   "--font-text": "",
+   "--font-brand": "",
+   "--bg-base": "",
+   "--label-1": "",
+   "--brand-500": "",
+   "--radius-md": ""
+  }
+ },
+ "proto": {
+  "title": "DSH Clone \u2014 prototype (read-only reconstruction)",
+  "rootHtml": "\n<div id=\"frame\">\n  <aside id=\"sidebar\">\n    <div class=\"brand\"><span class=\"brand-mark\">D</span><span class=\"brand-name\">DeepSeek Harness <em>clone</em></span></div>\n    <button id=\"new-session\">+ New Session</button>\n    <div class=\"nav-label\">Workspaces</div>\n    <ul id=\"ws-list\"><li>default</li><li>demo</li></ul>\n    <div class=\"nav-label\">Sessions</div>\n    <ul id=\"session-list\"><li data-i=\"0\" class=\"active\">New Session</li></ul>\n    <div class=\"side-foot\"><button data-nav=\"plugins\">Plugins</button><button data-nav=\"settings\">Settings</button></div>\n  </aside>\n  <main id=\"main\">\n    <header id=\"conv-head\">\n      <div><div id=\"sess-title\">New Session</div><div id=\"model-chip\">model: deepseek-chat \u00b7 effort: default</div></div>\n      <div><button id=\"theme-btn\">theme</button><button id=\"panel-btn\">right panel</button></div>\n    </header>\n    <section id=\"view-conv\" class=\"view\">\n      <div id=\"msgs\"><div class=\"sys\">Prototype reconstruction \u2014 static only, no backend. Observed layout: 3-column AppFrame (sidebar 280px \u00b7 main \u00b7 right 45%).</div></div>\n      <div id=\"composer\"><input id=\"box\" placeholder=\"Type a message\u2026  (/model /plan)\" style=\"\"><button id=\"send\">Send</button></div>\n    </section>\n    <section id=\"view-plugins\" class=\"view hidden\">\n      <h2>Plugins</h2><div id=\"plugin-rows\"><div class=\"card\"><b>chat</b> \u2014 on</div><div class=\"card\"><b>workspace</b> \u2014 on</div><div class=\"card\"><b>terminal</b> \u2014 on</div><div class=\"card\"><b>plugin-market</b> \u2014 off</div><div class=\"card\"><b>voice-input (experimental)</b> \u2014 off</div></div>\n    </section>\n    <section id=\"view-settings\" class=\"view hidden\">\n      <h2>Settings</h2>\n      <nav id=\"set-tabs\"><button data-t=\"general\">general</button><button data-t=\"models\">models</button><button data-t=\"agent-loop\">agent-loop</button><button data-t=\"plugins\">plugins</button><button data-t=\"shell\">shell</button><button data-t=\"subagent\">subagent</button><button data-t=\"web-search\">web-search</button><button data-t=\"session-log",
+  "bodyBg": "rgb(255, 255, 255)",
+  "bodyColor": "rgb(15, 17, 21)",
+  "bodyFont": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+  "bodyFontSize": "14px",
+  "vars": {
+   "--font-text": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\",\n    \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+   "--font-brand": "\"Montserrat\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\",\n    \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+   "--bg-base": "#ffffff",
+   "--label-1": "#0f1115",
+   "--brand-500": "#4176e6",
+   "--radius-md": "12px"
+  }
+ }
+}

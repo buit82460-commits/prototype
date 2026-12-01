@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEDICAL — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--blue:#2f38f0;--blue2:#3b43f2;--ink:#17183a;--mut:#6e7191;--mut2:#9a9cb5;
+--line:#ececf3;--card:#ffffff;--bg:#f6f6fb;--yellow:#fdf0a3;--green-bg:#e7f7ec;--green:#0ca34e;
+--red-bg:#fdeceb;--red:#c9342c;--lav:#ebeaff;--radius:18px;
+}
+body{font-family:"Inter","Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#b3b2f2,#dcd9f8 55%,#efedfd);min-height:100vh;padding:26px;color:var(--ink)}
+.shell{max-width:1560px;margin:0 auto;background:var(--bg);border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(80,80,180,.28)}
+/* TOPBAR */
+.topbar{display:flex;align-items:center;gap:14px;background:#fff;padding:13px 24px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.01em}
+.logo .ic{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#8b8dfc,#2f38f0);display:grid;place-items:center;color:#fff;box-shadow:0 4px 12px rgba(47,56,240,.4)}
+.hicon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#55576e;border:1px solid transparent}
+.back{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.welcome{font-size:25px;font-weight:700;letter-spacing:-.01em}
+.search{margin-left:auto;display:flex;align-items:center;gap:12px}
+.sbox{display:flex;align-items:center;gap:10px;border:1px solid #e3e3ee;background:#fff;border-radius:11px;padding:10px 14px;width:252px;color:var(--mut)}
+.sbox input{border:0;outline:0;flex:1;font-size:14px}
+.cmd{font-size:12px;color:var(--mut2)}
+.btn{border-radius:11px;padding:11px 18px;border:1px solid #e2e2ef;background:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 14px rgba(47,56,240,.35)}
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:262px 1fr;min-height:900px}
+aside{background:#fff;border-right:1px solid var(--line);padding:20px 16px 16px;display:flex;flex-direction:column}
+.mlabel{font-size:12px;letter-spacing:.14em;color:var(--mut2);font-weight:500;margin:10px 10px 8px}
+.mi{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;color:#3c3d58;font-size:15px;font-weight:500;text-decoration:none}
+.mi svg{flex:none}
+.mi.active{background:#f2f2fd;color:var(--blue);font-weight:700}
+.badge{margin-left:auto;background:var(--yellow);color:#5c5510;font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px}
+.chev{margin-left:auto;color:var(--mut2)}
+.pro{margin-top:auto}
+.procard{background:#f5f5fb;border-radius:16px;padding:16px}
+.pro-top{display:flex;align-items:center;justify-content:space-between}
+.pro-pill{background:var(--yellow);font-size:12px;font-weight:700;border-radius:16px;padding:4px 12px}
+.procard h3{font-size:17px;margin:12px 0 2px}
+.procard p{font-size:13px;color:#5c5c74}
+.pro-btns{display:flex;gap:8px;margin-top:12px}
+.pro-btns .btn{flex:1;justify-content:center;padding:10px 0;font-size:14px;border-radius:24px}
+.user{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 6px 2px;border-top:1px solid var(--line)}
+.user img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.user b{font-size:14px}.user span{font-size:12px;color:var(--mut)}
+/* MAIN */
+.main{padding:18px 20px 22px;display:grid;gap:18px;align-content:start}
+.stats{display:grid;grid-template-columns:1.08fr 1fr 1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.card.lav{background:#e9e9fd;border-color:#e2e1fb}
+.chead{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:500;color:#3c3d58}
+.cicon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f1f1fa;border:1px solid #e4e4f0;flex:none}
+.dots{margin-left:auto;color:#9a9cb5;letter-spacing:2px;font-weight:800}
+.bignum{font-size:37px;font-weight:800;letter-spacing:-.02em;margin:10px 0 6px;display:flex;align-items:center;gap:10px}
+.bignum.blue{color:var(--blue)}
+.dpill{font-size:12px;font-weight:700;border-radius:20px;padding:4px 10px}
+.dpill.r{background:#fde9e4;color:#c0532f}.dpill.g{background:#e3f6e9;color:#0e9b4d}
+.sub{font-size:13.5px;color:#3c3d58;line-height:1.45}
+.minibars{display:flex;gap:9px;align-items:end;margin-top:10px}
+.minibars i{width:30px;border-radius:8px;display:block;background:linear-gradient(180deg,#b9baff,#4a53f5)}
+.pbar{background:#f1f1f7;border-radius:8px;height:26px;position:relative;margin-top:12px;overflow:hidden}
+.pbar i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:linear-gradient(90deg,#a48cf7,#2f38f0)}
+.pbar span{position:absolute;right:10px;top:4px;font-size:12px;color:#6e7191}
+.roomrow{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.roomrow b{margin-left:auto;font-size:15px}
+.ric{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+/* MID */
+.mid{display:grid;grid-template-columns:1fr 420px;gap:18px}
+.phead{display:flex;align-items:center;gap:10px}
+.phead h3{font-size:18px;font-weight:700}
+.select{margin-left:auto;border:1px solid var(--line);border-radius:11px;padding:9px 14px;font-size:14px;font-weight:500;background:#fff}
+.iconbtn{border:1px solid var(--line);border-radius:11px;width:42px;height:42px;display:grid;place-items:center;background:#fff}
+.legend{display:flex;gap:18px;margin:10px 0 4px;font-size:13.5px;color:#55566e}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
+.chart{display:grid;grid-template-columns:64px 1fr 44px;gap:6px;margin-top:6px}
+.yaxis{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:var(--mut);text-align:left;padding:6px 0 26px}
+.plot{position:relative}
+.grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:6px 0 26px}
+.grid i{border-top:1px dashed #e3e3ec;display:block}
+.bars{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:22px;align-items:end;height:236px;padding:0 14px}
+.bar{border-radius:11px;position:relative;overflow:visible}
+.bar .lite{position:absolute;top:-34px;left:0;right:0;border-radius:11px;background:#ececfb}
+.bar .deep{position:absolute;bottom:0;left:0;right:0;border-radius:11px;background:linear-gradient(180deg,#9a96fb,#2f38f0)}
+.xlabels{display:grid;grid-template-columns:repeat(7,1fr);gap:22px;padding:8px 14px 0;text-align:center;font-size:12.5px;color:var(--mut)}
+.tooltip{position:absolute;left:38%;top:-6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(20,20,60,.16);padding:12px 16px;font-size:13px;z-index:3;width:238px}
+.tooltip b.t{font-size:13px}
+.tooltip .tr{display:flex;align-items:center;gap:8px;margin-top:8px}
+/* CAL */
+.calhead{display:flex;align-items:center;justify-content:space-between}
+.calhead h3{font-size:17px;font-weight:600}
+.navbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12.5px;font-weight:700;color:#6a6c85;margin:14px 0 4px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:14px;color:#2b2c46}
+.days span{padding:11px 0;border-radius:10px;position:relative}
+.days .dim{color:#b3b4c6}
+.days .sel{background:var(--blue);color:#fff;font-weight:800;box-shadow:0 6px 14px rgba(47,56,240,.4)}
+.days .sel::after{content:"••";position:absolute;bottom:2px;left:0;right:0;font-size:9px;color:#ffd84d}
+.apop{background:#22244a;color:#fff;border-radius:14px;padding:14px 16px;margin-top:12px;font-size:13px}
+.apop h4{font-size:13px;font-weight:600;margin-bottom:8px}
+.apop .r{display:flex;justify-content:space-between;padding:5px 0}
+.adot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px}
+.addbtn{margin-top:10px;background:#353861;color:#cfd0e6;border-radius:9px;padding:9px;text-align:center;font-weight:600}
+/* BOT */
+.bot{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:18px}
+.donutwrap{display:flex;justify-content:center;padding:8px 0 4px}
+.donut{width:236px;height:236px;border-radius:50%;background:conic-gradient(from -40deg,#2f38f0 0 22%,#f6b9f2 22% 52%,#a9dcf5 52% 76%,#8a8df8 76% 100%);display:grid;place-items:center;position:relative}
+.donut::before{content:"";position:absolute;inset:34px;background:#fff;border-radius:50%}
+.dcenter{position:relative;text-align:center}.dcenter small{color:var(--mut);font-size:13px}.dcenter b{font-size:31px;color:#6a1de0;font-weight:800}
+.dleg{display:flex;gap:14px;justify-content:center;font-size:13px;margin-top:6px;color:#3c3d58}
+.avtotals{border:1px solid var(--line);border-radius:13px;padding:12px 16px;display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:6px}
+.avtotals b{font-size:15px}.avtotals .n{font-size:21px;font-weight:800}.avtotals small{color:var(--mut)}
+.drow{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid #f0f0f6;font-size:14px}
+.drow img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.drow small{color:var(--mut)}
+.pill{margin-left:auto;font-size:12px;font-weight:600;border-radius:16px;padding:5px 12px}
+.pill.g{background:var(--green-bg);color:var(--green);border:1px solid #c9ecd4}
+.pill.r{background:var(--red-bg);color:var(--red);border:1px solid #f5cfc9}
+.pill.y{background:var(--yellow);color:#6b5d00;border:1px solid #efe08a}
+.pill.b{background:#e8e9ff;color:var(--blue);border:1px solid #d3d5fb}
+.page{display:none}.page.on{display:grid;gap:18px;align-content:start}
+.ptitle{display:flex;align-items:center;gap:12px}
+.ptitle h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.ptitle p{font-size:13.5px;color:var(--mut)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.toolbar .sbox{width:280px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;letter-spacing:.06em;color:var(--mut2);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid #f0f0f6}
+.tbl tr:last-child td{border-bottom:0}
+.msg{display:flex;gap:12px;padding:12px 2px;border-bottom:1px solid #f0f0f6;font-size:14px}
+.msg img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.sched{display:grid;grid-template-columns:110px 1fr;gap:0;font-size:14px}
+.sched .hh{padding:14px 6px;color:var(--mut);border-bottom:1px dashed var(--line)}
+.slot{margin:8px 0;background:#eef0ff;border:1px solid #dfe1fb;border-radius:12px;padding:10px 14px}
+.slot.g{background:#e7f7ec;border-color:#c9ecd4}.slot.y{background:#fff8dd;border-color:#efe08a}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{font-size:13px;font-weight:600;color:#3c3d58;display:grid;gap:6px}
+.form input,.form select{border:1px solid #e3e3ee;border-radius:11px;padding:11px 13px;font-size:14px;font-family:inherit;background:#fff}
+.form .full{grid-column:1/-1}
+.arow{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid #f0f0f6}
+.arow img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.arow .t{margin-left:auto;text-align:right}.arow .t small{color:var(--mut)}.arow .t b{font-size:15px}
+@media(max-width:1150px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.mid,.bot{grid-template-columns:1fr}aside{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="topbar">
+<div class="logo"><span class="ic">✚</span> MEDICAL</div>
+<span class="hicon">◫</span><span class="back">‹</span>
+<span class="welcome">Welcome Back, Ali Husni 👋</span>
+<div class="search"><div class="sbox">⌕ <input placeholder="Search"><span class="cmd">⌘ K</span></div><button class="btn">⭨ Export CSV</button><button class="btn primary">＋ Add new</button></div>
+</div>
+<div class="layout">
+<aside>
+<div class="mlabel">MAIN MENU</div>
+<a class="mi active" href="#" data-page="dashboard">▦ Dashboard</a>
+<a class="mi" href="#" data-page="message">✉ Message <span class="badge">10</span></a>
+<a class="mi" href="#" data-page="schedule">▦ Schedule</a>
+<a class="mi" href="#" data-page="notif">♪ Notification <span class="badge">12</span></a>
+<a class="mi" href="#" data-page="trans">≣ Transaction <span class="chev">⌄</span></a>
+<div class="mlabel">MANAGEMENT</div>
+<a class="mi" href="#" data-page="doctor">♃ Doctor</a><a class="mi" href="#" data-page="medicine">⚕ Medicine</a><a class="mi" href="#" data-page="bedroom">♡ Bedroom</a><a class="mi" href="#" data-page="appoint">✚ Appointment</a><a class="mi" href="#" data-page="patient">⚇ Patient</a>
+<div class="pro"><div class="procard"><div class="pro-top"><span class="pro-pill">Pro</span><span>⋮</span></div><h3>Pssst!</h3><p>your subscription will expire soon</p><div class="pro-btns"><button class="btn primary">Renew</button><button class="btn">Cancel</button></div></div>
+<div class="user"><img src="https://i.pravatar.cc/92?img=47"><div><b>Medicore</b><br><span>Admin</span></div><span style="margin-left:auto">⍈</span></div></div>
+</aside>
+<div class="main">
+<div class="page on" id="pg-dashboard">
+<div class="stats">
+<div class="card lav"><div class="chead"><span class="cicon">♃</span> Total doctors <span class="dots">•••</span></div><div class="bignum blue">300+ <span class="dpill r">↓ 2.5%</span></div><div style="display:flex;gap:14px;align-items:end"><div class="minibars"><i style="height:52px"></i><i style="height:30px"></i><i style="height:44px"></i><i style="height:56px"></i></div><p class="sub">Increase in data by<br>500 inpatients in<br>the last 7 days</p></div></div>
+<div class="card"><div class="chead"><span class="cicon">✚</span> Book appointment <span class="dots">•••</span></div><div class="bignum">15.140 <span class="dpill g">↑ 3.5%</span></div><p class="sub">Data for the last 7 days: 5,231 to<br>8,323 visitors.</p><div class="pbar"><i style="width:46%"></i><span>1.435 today</span></div></div>
+<div class="card"><div class="chead"><span class="cicon">♡</span> Room availability <span class="dots">•••</span></div><div class="bignum">15.140 <span class="dpill g">↑ 500</span></div><div class="roomrow"><span class="ric" style="background:#e3f2fd">🛏</span> General room <b>100</b></div><div class="roomrow"><span class="ric" style="background:#fdf0a3">🛏</span> Private Room <b>75</b></div></div>
+<div class="card"><div class="chead"><span class="cicon">⚇</span> Overall visitor <span class="dots">•••</span></div><div class="bignum">1.140 <span class="dpill g">↑ 3.5%</span></div><p class="sub">Top 3 most in-demand clinics compared with last month</p><div class="pbar"><i style="width:52%"></i><span>1.000 today</span></div></div>
+</div>
+<div class="mid">
+<div class="card"><div class="phead"><span style="font-size:18px">⚕</span><h3>Patient overview</h3><span class="select">Last 30 days ⌄</span><span class="iconbtn">⭳</span></div>
+<div class="legend"><span><i class="dot" style="background:#2f38f0"></i>Total patients</span><span><i class="dot" style="background:#9be3d0"></i>Avg. Hospitalized patients</span><span><i class="dot" style="background:#e6e6ee"></i>Avg. Outpatient care</span></div>
+<div class="chart"><div class="yaxis"><span>$100.000</span><span>$75.000</span><span>$50.000</span><span>$25.000</span><span>$0</span></div>
+<div class="plot"><div class="grid"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="tooltip"><b class="t">Mar 12, 2024</b><div class="tr"><span style="width:18px;height:18px;border-radius:50%;border:3px solid #d9d9e6"></span> Avg. Outpatient : <b>500</b></div><div class="tr"><span style="width:18px;height:18px;border-radius:50%;border:3px solid #9be3d0"></span> Avg. Hospitalized : <b>$17,363</b></div><div class="tr"><span style="width:18px;height:18px;border-radius:50%;border:3px solid #6a1de0"></span> Total patients : <b>$9,600</b></div></div>
+<div class="bars">
+<div class="bar"><span class="lite" style="height:150px"></span><span class="deep" style="height:70px"></span></div>
+<div class="bar"><span class="lite" style="height:170px"></span><span class="deep" style="height:110px"></span></div>
+<div class="bar" style="outline:3px solid #6a1de0;border-radius:13px"><span class="lite" style="height:190px"></span><span class="deep" style="height:140px"></span></div>
+<div class="bar"><span class="deep" style="height:80px"></span></div>
+<div class="bar"><span class="deep" style="height:92px"></span></div>
+<div class="bar"><span class="lite" style="height:170px"></span><span class="deep" style="height:130px"></span></div>
+<div class="bar"><span class="lite" style="height:155px"></span><span class="deep" style="height:112px"></span></div>
+</div><div class="xlabels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span></div></div>
+<div class="yaxis" style="text-align:right"><span>40%</span><span>30%</span><span>20%</span><span>10%</span><span>0%</span></div></div>
+</div>
+<div class="card"><div class="calhead"><span class="navbtn">‹</span><h3>February 2024</h3><span class="navbtn">›</span></div>
+<div class="dow"><span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div>
+<div class="days"><span class="dim">30</span><span class="dim">31</span><span>1</span><span>2</span><span>3</span><span>4</span><span class="dim">5</span><span>6</span><span>7</span><span class="sel">8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span class="dim">19</span><span class="dim">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span class="dim">26</span><span class="dim">27</span><span>28</span><span>29</span><span>1</span><span>2</span><span class="dim">3</span><span class="dim">4</span><span class="dim">5</span><span class="dim">6</span><span class="dim">7</span><span class="dim">8</span><span class="dim">9</span></div>
+<div class="apop"><h4>Activity Detail</h4><div class="r"><span><i class="adot" style="background:#fff"></i>DR. Benu Appointment</span><span>11:00am</span></div><div class="r"><span><i class="adot" style="background:#ff5a1f"></i>Dentist Meetup</span><span>3:00pm</span></div><div class="r"><span><i class="adot" style="background:#ffd84d"></i>Albert Edisen</span><span>4:00pm</span></div><div class="addbtn">＋ Add Item</div></div>
+</div>
+</div>
+<div class="bot">
+<div class="card"><div class="chead"><span class="cicon" style="color:#c9342c">✚</span> Top 3 most requested clinics <span class="dots">•••</span></div><div class="donutwrap"><div class="donut"><div class="dcenter"><small>Total patient</small><br><b>500</b></div></div></div><div class="dleg"><span><i class="dot" style="background:#2f38f0"></i><b>120</b> Dental</span><span><i class="dot" style="background:#a9dcf5"></i><b>249</b> Internist</span><span><i class="dot" style="background:#f3b8f5"></i><b>165</b> Neurologist</span></div></div>
+<div class="card"><div class="chead" style="font-weight:700;color:var(--ink)">Doctor's schedule <span class="dots">•••</span></div><div class="avtotals"><div><b>Available</b><div class="n">45 <small>Total</small></div></div><div><b>Unavailable</b><div class="n">25 <small>Total</small></div></div><div><b>Leave</b><div class="n">15 <small>Total</small></div></div></div><p style="font-size:14px;color:var(--mut);margin:12px 0 4px">List of Doctor ↓</p>
+<div class="drow"><img src="https://i.pravatar.cc/84?img=47"><div><b>Lutfi Steven</b><br><small>Anesthesiology</small></div><span class="pill g">Available</span></div>
+<div class="drow"><img src="https://i.pravatar.cc/84?img=12"><div><b>Nasrul Sirli</b><br><small>Cardiology</small></div><span class="pill r">Unavailable</span></div>
+<div class="drow" style="border:0"><img src="https://i.pravatar.cc/84?img=32"><div><b>Albert Etsen</b><br><small>Cardiology</small></div><span class="pill g">Available</span></div>
+</div>
+<div class="card"><div class="chead" style="font-weight:700;color:var(--ink)"><span class="cicon" style="color:var(--blue)">✚</span> Appointment <span class="dots">•••</span></div>
+<div class="arow"><img src="https://i.pravatar.cc/88?img=47"><div><b>Esther Howard</b><br><small style="color:var(--mut)">Poly dental</small></div><div class="t"><small>Today</small><br><b>09:40</b></div></div>
+<div class="arow"><img src="https://i.pravatar.cc/88?img=44"><div><b>Arlene McCoy</b><br><small style="color:var(--mut)">Psychiatrist</small></div><div class="t"><small>Today</small><br><b>09:40</b></div></div>
+<div class="arow"><img src="https://i.pravatar.cc/88?img=26"><div><b>Guy Hawkins</b><br><small style="color:var(--mut)">Internist</small></div><div class="t"><small>Today</small><br><b>09:40</b></div></div>
+<div class="arow"><img src="https://i.pravatar.cc/88?img=59"><div><b>Courtney Henry</b><br><small style="color:var(--mut)">Ophtahalmologist</small></div><div class="t"><small>Today</small><br><b>09:40</b></div></div>
+<div class="arow" style="border:0"><img src="https://i.pravatar.cc/88?img=13"><div><b>Courtney Henry</b><br><small style="color:var(--mut)">Ophtahalmologist</small></div><div class="t"><small>Today</small><br><b>09:40</b></div></div>
+</div>
+</div>
+</div><!-- /dashboard -->
+
+<div class="page" id="pg-message">
+<div class="ptitle"><h2>Message</h2><p>10 unread conversations with doctors and patients</p><span class="select" style="margin-left:auto">All messages ⌄</span></div>
+<div style="display:grid;grid-template-columns:1fr 1.4fr;gap:18px">
+<div class="card">
+<div class="msg"><img src="https://i.pravatar.cc/88?img=47"><div><b>Esther Howard</b> <span class="pill b">Poly dental</span><br><small style="color:var(--mut)">Can I move my appointment to Friday? — 2m</small></div></div>
+<div class="msg"><img src="https://i.pravatar.cc/88?img=12"><div><b>Dr. Nasrul Sirli</b> <span class="pill g">Staff</span><br><small style="color:var(--mut)">Lab result for patient #8821 is ready — 18m</small></div></div>
+<div class="msg"><img src="https://i.pravatar.cc/88?img=32"><div><b>Pharmacy</b> <span class="pill y">Stock</span><br><small style="color:var(--mut)">Amoxicillin below safety stock — 1h</small></div></div>
+<div class="msg" style="border:0"><img src="https://i.pravatar.cc/88?img=59"><div><b>Courtney Henry</b><br><small style="color:var(--mut)">Thank you doctor, my eyes feel better — 3h</small></div></div>
+</div>
+<div class="card"><div class="chead"><b>Esther Howard</b><span class="pill g">Online</span><span class="dots">•••</span></div>
+<div class="msg"><img src="https://i.pravatar.cc/88?img=47"><div style="background:#f2f2fd;border-radius:12px;padding:10px 14px">Hello doctor, can I move my dental appointment from Thursday to Friday morning?</div></div>
+<div class="msg" style="flex-direction:row-reverse;text-align:right"><div style="background:var(--blue);color:#fff;border-radius:12px;padding:10px 14px">Sure, Friday 09:40 is free. I will book it for you.</div></div>
+<div class="toolbar" style="margin-top:12px"><div class="sbox" style="flex:1"><input placeholder="Write a message…"></div><button class="btn primary">Send</button></div>
+</div>
+</div>
+</div>
+
+<div class="page" id="pg-schedule">
+<div class="ptitle"><h2>Schedule</h2><p>Today · February 8, 2024 · 6 sessions</p><span style="margin-left:auto;display:flex;gap:8px"><button class="btn">⭳ Export</button><button class="btn primary">＋ New session</button></span></div>
+<div class="card"><div class="sched">
+<span class="hh">09:00</span><div><div class="slot"><b>Morning rounds</b> — General ward · Dr. Lutfi Steven</div></div>
+<span class="hh">11:00</span><div><div class="slot g"><b>DR. Benu Appointment</b> — Room G-12 · 11:00am</div></div>
+<span class="hh">13:00</span><div><div class="slot"><b>Surgery block</b> — Theatre 2 · Dr. Albert Etsen</div></div>
+<span class="hh">15:00</span><div><div class="slot y"><b>Dentist Meetup</b> — Poly dental · 3:00pm</div></div>
+<span class="hh">16:00</span><div><div class="slot"><b>Albert Edisen follow-up</b> — Room P-04 · 4:00pm</div></div>
+</div></div>
+</div>
+
+<div class="page" id="pg-notif">
+<div class="ptitle"><h2>Notification</h2><p>12 new · mark all as read</p></div>
+<div class="kv">
+<div class="card"><div class="chead">🔔 System</div><div class="bignum">4</div><p class="sub">Backup done, update v2.4 ready, 2 device logins.</p></div>
+<div class="card"><div class="chead">📅 Appointments</div><div class="bignum">5</div><p class="sub">3 confirmed, 1 rescheduled, 1 cancelled today.</p></div>
+<div class="card"><div class="chead">💊 Pharmacy</div><div class="bignum">2</div><p class="sub">Amoxicillin low stock, Paracetamol expiring soon.</p></div>
+<div class="card"><div class="chead">🛏 Beds</div><div class="bignum">1</div><p class="sub">Private Room occupancy reached 90%.</p></div>
+</div>
+<div class="card">
+<div class="msg"><span style="font-size:20px">✅</span><div><b>Backup completed</b><br><small style="color:var(--mut)">Nightly backup 02:00 — 4.2 GB · 10 min ago</small></div><span class="pill b" style="margin-left:auto">System</span></div>
+<div class="msg"><span style="font-size:20px">📅</span><div><b>Esther Howard confirmed 09:40</b><br><small style="color:var(--mut)">Poly dental · Room P-02 · 25 min ago</small></div><span class="pill g" style="margin-left:auto">Booking</span></div>
+<div class="msg" style="border:0"><span style="font-size:20px">💊</span><div><b>Amoxicillin below safety stock</b><br><small style="color:var(--mut)">Only 40 boxes left · 1h ago</small></div><span class="pill y" style="margin-left:auto">Stock</span></div>
+</div>
+</div>
+
+<div class="page" id="pg-trans">
+<div class="ptitle"><h2>Transaction</h2><p>Revenue and invoices · February 2024</p><span style="margin-left:auto;display:flex;gap:8px"><span class="select">Last 30 days ⌄</span><button class="btn">⭨ Export CSV</button></span></div>
+<div class="kv">
+<div class="card lav"><div class="chead">Total revenue</div><div class="bignum blue">$84.200 <span class="dpill g">↑ 8.1%</span></div></div>
+<div class="card"><div class="chead">Paid invoices</div><div class="bignum">1.204 <span class="dpill g">↑ 3.2%</span></div></div>
+<div class="card"><div class="chead">Pending</div><div class="bignum">86 <span class="dpill r">↓ 1.1%</span></div></div>
+<div class="card"><div class="chead">Refunded</div><div class="bignum">12 <span class="dpill r">↓ 0.4%</span></div></div>
+</div>
+<div class="card"><table class="tbl"><tr><th>INVOICE</th><th>PATIENT</th><th>CLINIC</th><th>AMOUNT</th><th>STATUS</th></tr>
+<tr><td><b>#INV-9041</b></td><td>Esther Howard</td><td>Poly dental</td><td><b>$240</b></td><td><span class="pill g">Paid</span></td></tr>
+<tr><td><b>#INV-9040</b></td><td>Arlene McCoy</td><td>Psychiatrist</td><td><b>$180</b></td><td><span class="pill g">Paid</span></td></tr>
+<tr><td><b>#INV-9039</b></td><td>Guy Hawkins</td><td>Internist</td><td><b>$320</b></td><td><span class="pill y">Pending</span></td></tr>
+<tr><td><b>#INV-9038</b></td><td>Courtney Henry</td><td>Ophtahalmologist</td><td><b>$150</b></td><td><span class="pill r">Overdue</span></td></tr>
+</table></div>
+</div>
+
+<div class="page" id="pg-doctor">
+<div class="ptitle"><h2>Doctor</h2><p>300+ doctors · 45 available now</p><span style="margin-left:auto;display:flex;gap:8px"><div class="sbox">⌕ <input placeholder="Search doctor"></div><button class="btn primary">＋ Add doctor</button></span></div>
+<div class="card"><table class="tbl"><tr><th>DOCTOR</th><th>SPECIALTY</th><th>PATIENTS</th><th>SCHEDULE</th><th>STATUS</th></tr>
+<tr><td><div class="drow" style="border:0;padding:0"><img src="https://i.pravatar.cc/84?img=47"><div><b>Lutfi Steven</b><br><small>Anesthesiology</small></div></div></td><td>Anesthesiology</td><td><b>128</b></td><td>Mon – Fri</td><td><span class="pill g">Available</span></td></tr>
+<tr><td><div class="drow" style="border:0;padding:0"><img src="https://i.pravatar.cc/84?img=12"><div><b>Nasrul Sirli</b><br><small>Cardiology</small></div></div></td><td>Cardiology</td><td><b>214</b></td><td>Mon – Sat</td><td><span class="pill r">Unavailable</span></td></tr>
+<tr><td><div class="drow" style="border:0;padding:0"><img src="https://i.pravatar.cc/84?img=32"><div><b>Albert Etsen</b><br><small>Cardiology</small></div></div></td><td>Cardiology</td><td><b>96</b></td><td>Tue – Sun</td><td><span class="pill g">Available</span></td></tr>
+<tr><td><div class="drow" style="border:0;padding:0"><img src="https://i.pravatar.cc/84?img=59"><div><b>Benu Rahmat</b><br><small>Poly dental</small></div></div></td><td>Dental</td><td><b>120</b></td><td>Mon – Fri</td><td><span class="pill y">On leave</span></td></tr>
+</table></div>
+</div>
+
+<div class="page" id="pg-medicine">
+<div class="ptitle"><h2>Medicine</h2><p>Pharmacy stock · 1.480 SKUs</p><span style="margin-left:auto;display:flex;gap:8px"><div class="sbox">⌕ <input placeholder="Search medicine"></div><button class="btn primary">＋ Add stock</button></span></div>
+<div class="kv">
+<div class="card"><div class="chead">💊 In stock</div><div class="bignum">1.392</div></div>
+<div class="card"><div class="chead">⚠️ Low stock</div><div class="bignum">62 <span class="dpill r">restock</span></div></div>
+<div class="card"><div class="chead">⏳ Expiring &lt; 60d</div><div class="bignum">26</div></div>
+<div class="card lav"><div class="chead">📦 Out of stock</div><div class="bignum blue">0</div></div>
+</div>
+<div class="card"><table class="tbl"><tr><th>MEDICINE</th><th>CATEGORY</th><th>STOCK</th><th>EXPIRY</th><th>STATUS</th></tr>
+<tr><td><b>Amoxicillin 500mg</b></td><td>Antibiotic</td><td><b>40</b> boxes</td><td>09/2026</td><td><span class="pill y">Low stock</span></td></tr>
+<tr><td><b>Paracetamol 500mg</b></td><td>Analgesic</td><td><b>320</b> boxes</td><td>04/2026</td><td><span class="pill y">Expiring</span></td></tr>
+<tr><td><b>Omeprazole 20mg</b></td><td>Antacid</td><td><b>210</b> boxes</td><td>02/2027</td><td><span class="pill g">OK</span></td></tr>
+<tr><td><b>Salbutamol inhaler</b></td><td>Respiratory</td><td><b>88</b> pcs</td><td>11/2026</td><td><span class="pill g">OK</span></td></tr>
+</table></div>
+</div>
+
+<div class="page" id="pg-bedroom">
+<div class="ptitle"><h2>Bedroom</h2><p>175 beds · 100 general · 75 private</p><span class="select" style="margin-left:auto">All wards ⌄</span></div>
+<div class="kv">
+<div class="card"><div class="chead">🛏 General ward</div><div class="bignum">82<small style="font-size:14px;color:var(--mut)">/100 used</small></div><div class="pbar"><i style="width:82%"></i></div></div>
+<div class="card"><div class="chead">🌟 Private Room</div><div class="bignum">68<small style="font-size:14px;color:var(--mut)">/75 used</small></div><div class="pbar"><i style="width:90%"></i></div></div>
+<div class="card"><div class="chead">🧹 Cleaning</div><div class="bignum">9</div><p class="sub">rooms being prepared</p></div>
+<div class="card lav"><div class="chead">✅ Ready</div><div class="bignum blue">16</div><p class="sub">beds ready for admission</p></div>
+</div>
+<div class="card"><table class="tbl"><tr><th>ROOM</th><th>TYPE</th><th>PATIENT</th><th>SINCE</th><th>STATUS</th></tr>
+<tr><td><b>G-101</b></td><td>General</td><td>Guy Hawkins</td><td>Feb 6</td><td><span class="pill b">Occupied</span></td></tr>
+<tr><td><b>G-102</b></td><td>General</td><td>—</td><td>—</td><td><span class="pill g">Ready</span></td></tr>
+<tr><td><b>P-201</b></td><td>Private</td><td>Esther Howard</td><td>Feb 7</td><td><span class="pill b">Occupied</span></td></tr>
+<tr><td><b>P-202</b></td><td>Private</td><td>—</td><td>—</td><td><span class="pill y">Cleaning</span></td></tr>
+</table></div>
+</div>
+
+<div class="page" id="pg-appoint">
+<div class="ptitle"><h2>Appointment</h2><p>Today · 24 bookings · 5 shown</p><span style="margin-left:auto;display:flex;gap:8px"><span class="select">Today ⌄</span><button class="btn primary">＋ Book appointment</button></span></div>
+<div class="card"><div class="form">
+<label>Patient<input placeholder="Esther Howard"></label>
+<label>Clinic<select><option>Poly dental</option><option>Psychiatrist</option><option>Internist</option><option>Ophtahalmologist</option></select></label>
+<label>Doctor<select><option>DR. Benu</option><option>Dr. Lutfi Steven</option><option>Dr. Albert Etsen</option></select></label>
+<label>Date<input type="date" value="2024-02-08"></label>
+<label class="full">Note<input placeholder="Tooth pain, prefer morning slot"></label>
+</div><div style="margin-top:14px;display:flex;gap:8px"><button class="btn primary">Book appointment</button><button class="btn">Cancel</button></div></div>
+<div class="card"><table class="tbl"><tr><th>PATIENT</th><th>CLINIC</th><th>TIME</th><th>DOCTOR</th><th>STATUS</th></tr>
+<tr><td><b>Esther Howard</b></td><td>Poly dental</td><td><b>09:40</b> Today</td><td>DR. Benu</td><td><span class="pill g">Confirmed</span></td></tr>
+<tr><td><b>Arlene McCoy</b></td><td>Psychiatrist</td><td><b>09:40</b> Today</td><td>Dr. Lutfi</td><td><span class="pill g">Confirmed</span></td></tr>
+<tr><td><b>Guy Hawkins</b></td><td>Internist</td><td><b>09:40</b> Today</td><td>Dr. Nasrul</td><td><span class="pill y">Waiting</span></td></tr>
+<tr><td><b>Courtney Henry</b></td><td>Ophtahalmologist</td><td><b>09:40</b> Today</td><td>Dr. Albert</td><td><span class="pill g">Confirmed</span></td></tr>
+</table></div>
+</div>
+
+<div class="page" id="pg-patient">
+<div class="ptitle"><h2>Patient</h2><p>1.140 visitors · 500 in top clinics</p><span style="margin-left:auto;display:flex;gap:8px"><div class="sbox">⌕ <input placeholder="Search patient"></div><button class="btn primary">＋ Add patient</button></span></div>
+<div class="kv">
+<div class="card lav"><div class="chead">Total patients</div><div class="bignum blue">1.140 <span class="dpill g">↑ 3.5%</span></div></div>
+<div class="card"><div class="chead">🦷 Dental</div><div class="bignum">120</div></div>
+<div class="card"><div class="chead">🩺 Internist</div><div class="bignum">249</div></div>
+<div class="card"><div class="chead">🧠 Neurologist</div><div class="bignum">165</div></div>
+</div>
+<div class="card"><table class="tbl"><tr><th>PATIENT</th><th>CLINIC</th><th>LAST VISIT</th><th>NEXT</th><th>STATUS</th></tr>
+<tr><td><div class="drow" style="border:0;padding:0"><img src="https://i.pravatar.cc/84?img=47"><div><b>Esther Howard</b><br><small>Poly dental</small></div></div></td><td>Dental</td><td>Feb 1</td><td><b>Today 09:40</b></td><td><span class="pill g">Active</span></td></tr>
+<tr><td><div class="drow" style="border:0;padding:0"><img src="https://i.pravatar.cc/84?img=44"><div><b>Arlene McCoy</b><br><small>Psychiatrist</small></div></div></td><td>Psychiatrist</td><td>Jan 28</td><td><b>Today 09:40</b></td><td><span class="pill g">Active</span></td></tr>
+<tr><td><div class="drow" style="border:0;padding:0"><img src="https://i.pravatar.cc/84?img=26"><div><b>Guy Hawkins</b><br><small>Internist</small></div></div></td><td>Internist</td><td>Jan 20</td><td><b>Today 09:40</b></td><td><span class="pill y">Follow-up</span></td></tr>
+<tr><td><div class="drow" style="border:0;padding:0"><img src="https://i.pravatar.cc/84?img=59"><div><b>Courtney Henry</b><br><small>Ophtahalmologist</small></div></div></td><td>Eye</td><td>Feb 5</td><td><b>Today 09:40</b></td><td><span class="pill g">Active</span></td></tr>
+</table></div>
+</div>
+
+<script>
+const links=[...document.querySelectorAll('.mi[data-page]')];
+const titles={dashboard:'Welcome Back, Ali Husni 👋',message:'Message',schedule:'Schedule',notif:'Notification',trans:'Transaction',doctor:'Doctor',medicine:'Medicine',bedroom:'Bedroom',appoint:'Appointment',patient:'Patient'};
+links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();links.forEach(x=>x.classList.remove('active'));a.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById('pg-'+a.dataset.page).classList.add('on');document.querySelector('.welcome').textContent=titles[a.dataset.page];window.scrollTo(0,0);}));
+</script>
+</div>
+</div>
+</div>
+</body>
+</html>
